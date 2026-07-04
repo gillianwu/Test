@@ -10,8 +10,7 @@ function getProducts()
   $.ajax({
         url: "/products/products.json",
         datatype:"json",
-        type:"GET",
-        headers:{"Access-Control-Allow-Origin": "*"}
+        type:"GET"
     }).done(function(results) {
 
         create_products_section(results.products)
@@ -34,15 +33,18 @@ function create_products_section(data) {
                                 });
 
         var $product_title = $("<div/>", { text: product.title });
-        var price_text = "$" + product.variants[0].price;
+        var price = product.variants[0].price;
+        var price_text = "$" + price;
         var $price_container = $("<div/>",{text: price_text});
-        var parameter = product.title + "','" + product.variants[0].price;
+        var title = product.title;
 
         var $buy_button = $("<button />",{
                                             class: "btn btn-primary btn-block", 
-                                            text:"Buy",
-                                            onClick: "create_order('" + parameter +"')"
-                                        })
+                                            text:"Buy"
+                                        });
+        $buy_button.on("click", function () {
+            create_order(title, price);
+        });
         $container.append([$img, $product_title, $price_container, $buy_button]);
         return $container;
     });
@@ -72,8 +74,7 @@ function create_order(title, price)
         url: "/products/draft_order",
         datatype:"json",
         type:"post",
-        data: {data:JSON.stringify(draft_order)},
-        headers:{"Access-Control-Allow-Origin": "*"}
+        data: {data:JSON.stringify(draft_order)}
     }).done(function(results) {
 
         console.log("received",results)
