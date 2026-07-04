@@ -79,3 +79,7 @@ function create_order(title, price)
         console.log("received",results)
     });
 }
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { getProducts, create_products_section, create_order };
+}
