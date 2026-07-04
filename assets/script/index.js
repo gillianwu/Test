@@ -7,11 +7,9 @@ $(document).ready(function(){
 
 function getProducts()
 {
-  $.ajax({
+  apiRequest({
         url: "/products/products.json",
-        datatype:"json",
-        type:"GET",
-        headers:{"Access-Control-Allow-Origin": "*"}
+        type:"GET"
     }).done(function(results) {
 
         create_products_section(results.products)
@@ -34,7 +32,7 @@ function create_products_section(data) {
                                 });
 
         var $product_title = $("<div/>", { text: product.title });
-        var price_text = "$" + product.variants[0].price;
+        var price_text = formatPrice(product.variants[0].price);
         var $price_container = $("<div/>",{text: price_text});
         var parameter = product.title + "','" + product.variants[0].price;
 
@@ -68,12 +66,10 @@ function create_order(title, price)
                 }
 
     console.log("sending",draft_order)
-    $.ajax({
+    apiRequest({
         url: "/products/draft_order",
-        datatype:"json",
         type:"post",
-        data: {data:JSON.stringify(draft_order)},
-        headers:{"Access-Control-Allow-Origin": "*"}
+        data: {data:JSON.stringify(draft_order)}
     }).done(function(results) {
 
         console.log("received",results)
